@@ -1,0 +1,22 @@
+Creating a Hash Map
+
+Components
+	1.	Hash Code Generator
+			- takes a string key and converts it to a hash code
+			- use '.ord' to get numbers from each character of string
+			- use the modulo operator with the capacity of bucket array to reduce code to fit the index of buckets
+			- 2nd argument of modulo operation(#ofbuckets) should be a variable that captures array size before calculation
+	
+	2.	A condition that grows the index size(array)
+			- implement a method that checks for entries vs number of buckets and doubles it when entries exceeds 0.8 #ofbuckets
+			- 'capacity' will represent #ofbuckets and 'load factor' will be the number that measures the ratio of entries to buckets
+			- method should run BEFORE a new entry is added
+
+	3.	Copying Method
+			- runs when buckets must be increased
+			- copies entries and sends them back through 'hash generator' with updated #ofbuckets, eliminating any previous collisions
+
+	4.	Linked List Nodes
+			- each key value pair to be stored within a linked list node(this is a way of handling any collisions that may occur)
+			- need custom methods to handle traversal, insertion, deletion and checking for keys
+			- 
