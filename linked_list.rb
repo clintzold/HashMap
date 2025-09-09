@@ -20,9 +20,9 @@ def add(key, value)
   end
 
   #Adds node to the end of the list
-  def prepend(value)
+  def prepend(key, value)
     first_node = self.head
-    self.head = Node.new(value, first_node)
+    self.head = Node.new(key, value, first_node)
   end
 
   #Returns the number of nodes in the list
@@ -73,12 +73,12 @@ def add(key, value)
   end
 
   #Checks for a matching value inside the list 
-  def contains?(value)
+  def contains?(key)
     current = self.head
-    until current.value == value || current.next_node.nil?
+    until current.key ==  key || current.next_node.nil?
       current = current.next_node
     end
-    if current.next_node.nil? && current.value != value
+    if current.next_node.nil? && current.key != key
       return false
     else
       return true
@@ -86,14 +86,14 @@ def add(key, value)
   end
 
   #Returns index location or nil depending on value's existence
-  def find(value)
+  def find(key)
     count = 0
     current = self.head
-    until current.value == value || current.next_node.nil?
+    until current.key == key || current.next_node.nil?
       current = current.next_node
       count += 1
     end
-    if current.next_node.nil? && current.value != value
+    if current.next_node.nil? && current.key != key 
       return nil
     else
       return count

@@ -31,4 +31,27 @@ class HashMap
   end
 
 
+  def get(key)
+
+    index = hash(key)
+    
+    if self.buckets[index].nil? || !self.buckets[index].contains?(key)
+      puts "Error: key not found"
+    else 
+      node = self.buckets[index].find(key)
+      return self.buckets[index].at(node).value
+    end
+
+  end
+
+
+  def has?(key)
+
+    index = hash(key)
+
+    return false if self.buckets[index].nil?
+    return self.buckets[index].contains?(key)
+    
+  end
+
 end
